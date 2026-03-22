@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.ScoreDao">
+<!--    <resultMap id="tong" type="Score">-->
+<!--        <id property="scoreId" column="score_id"></id>-->
+<!--        <association property="student" column="student_id"-->
+<!--                     select="MyBatis.StudentDao.queryId">-->
+<!--        </association>-->
+<!--    </resultMap>-->
+<!--    List<Score> queryAll();-->
+    <select id="queryAll" resultType="Score">
+        select * from score;
+    </select>
+
+<!--    Score queryStudentId(String id);-->
+    <select id="queryStudentId" resultType="Score">
+        select * from score where student_id = #{id}
+    </select>
+
+<!--    Score queryScoreId(String id);-->
+    <select id="queryScoreId" resultType="Score">
+        select * from score where score_id = #{id}
+    </select>
+
+<!--    Score queryCourseId(String courseId);-->
+    <select id="queryCourseId" resultType="Score">
+        select * from score where course_id = #{courseId}
+    </select>
+
+<!--    Score queryCourseIdAndStudentId(int studentId, String courseId);-->
+    <select id="queryCourseIdAndStudentId" resultType="Score">
+        select * from score where course_id = #{courseId} and student_id = #{studentId}
+    </select>
+
+
+    <!--
+
+
+            修改
+
+    -->
+<!--    int updateUpdate(String[] zhi, int scoreId);-->
+    <update id="updateUpdate">
+        update score set midterm_grade = #{zhi[0]},final_grade = #{zhi[1]}
+                     where score_id = #{scoreId}
+    </update>
+
+<!--
+
+
+                添加
+
+
+-->
+<!--    int updateAdd(int studentId, String courseId);-->
+    <update id="updateAdd">
+        insert into score(student_id,course_id) values (#{studentId}, #{courseId})
+    </update>
+
+
+<!--
+
+            删除
+
+-->
+<!--    int updateDelete(int studentId, String courseId);-->
+    <delete id="updateDelete">
+        delete from score where student_id = #{studentId} and course_id = #{courseId}
+    </delete>
+
+</mapper>

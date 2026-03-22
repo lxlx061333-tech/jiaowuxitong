@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.TeacherDao">
+<!--    List<Teacher> queryAll();-->
+    <resultMap id="queryAllMap" type="Teacher">
+        <id property="teacherId" column="teacher_id"></id>
+        <result property="title" column="title"></result>
+        <result property="name" column="name"></result>
+        <result property="departmentId" column="department_id"></result>
+        <association property="department" column="department_id"
+                     select="MyBatis.DepartmentDao.queryId">
+        </association>
+        <association property="user" column="teacher_id"
+                     select="MyBatis.UserDao.queryReferenceId">
+        </association>
+    </resultMap>
+    <select id="queryAll" resultMap="queryAllMap">
+        select * from teachers
+    </select>
+
+<!--    Teacher queryTeacherId(String teacherId);-->
+    <resultMap id="queryIdMap" type="Teacher">
+        <id property="teacherId" column="teacher_id"></id>
+        <result property="title" column="title"></result>
+        <result property="name" column="name"></result>
+        <result property="departmentId" column="department_id"></result>
+        <association property="department" select="MyBatis.DepartmentDao.queryId"
+                     column="department_id"></association>
+        <association property="user" column="teacher_id"
+                     select="MyBatis.UserDao.queryReferenceId">
+        </association>
+    </resultMap>
+    <select id="queryTeacherId" resultMap="queryIdMap">
+        select * from teachers where teacher_id = #{teacherId}
+    </select>
+
+    <select id="queryIdMoHu" resultMap="queryIdMap">
+        select * from teachers where teacher_id like '%${id}%'
+    </select>
+
+<!--    Teacher queryName(String name);-->
+    <select id="queryName" resultMap="queryIdMap">
+        select * from teachers where name = #{name}
+    </select>
+
+    <!--    Teacher queryNameMoHu(String name);-->
+    <select id="queryNameMoHu" resultMap="queryIdMap">
+        select * from teachers where name like '%${name}%'
+    </select>
+
+<!--
+
+               添加操作
+
+
+-->
+<!--    int updateAdd(@Param("zhi") String[] zhi);-->
+    <insert id="updateAdd">
+        insert into teachers values(#{zhi[0]},#{zhi[1]},#{zhi[2]},
+                                    #{zhi[3]},#{zhi[4]},#{zhi[5]},
+                                    #{zhi[6]})
+    </insert>
+
+<!--
+
+
+                修改操作
+
+
+-->
+<!--    int updateUpdate(@Param("zhi")String[] zhi, String teacherId);-->
+    <update id="updateUpdate">
+        update teachers set teacher_id = #{zhi[0]},title = #{zhi[1]},name = #{zhi[2]},
+                            department_id = #{zhi[3]},phone = #{zhi[4]},
+                            email = #{zhi[5]},gender = #{zhi[6]}
+                            where teacher_id = #{teacherId}
+    </update>
+
+
+<!--
+
+        删除操作
+
+-->
+<!--    int updateDelete(String teacherId);-->
+    <delete id="updateDelete">
+        delete from teachers where teacher_id = #{teacher_id}
+    </delete>
+
+</mapper>

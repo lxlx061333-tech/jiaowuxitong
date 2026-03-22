@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.RoomDao">
+    <!--    Department queryId(int id);-->
+    <select id="queryId" resultType="Room">
+        select * from room where room_id = #{id}
+    </select>
+
+    <!--    List<Department> queryAll();-->
+    <select id="queryAll" resultType="Room">
+        select * from room
+    </select>
+
+    <!--    Department queryIdMoHu(String zhi);-->
+    <select id="queryIdMoHu" resultType="Room">
+        select * from room where room_id like '%${zhi}%'
+    </select>
+
+    <!--    Department queryNameMoHu(String zhi);-->
+    <select id="queryNameMoHu" resultType="Room">
+        select * from room where room_name like '%${zhi}%'
+    </select>
+
+    <!--
+
+
+                添加
+
+    -->
+    <!--    int updateAdd(@Param("zhi") String[] zhi);-->
+    <insert id="updateAdd">
+        insert into room values (#{zhi[0]},#{zhi[1]})
+    </insert>
+    <!--
+
+
+                修改
+
+    -->
+    <!--    int updateUpdate(@Param("zhi") String[] zhi, String roomId);-->
+    <update id="updateUpdate">
+        update department set room_id = #{zhi[0]},room_name = #{zhi[1]}
+        where room_id = #{roomId}
+    </update>
+
+    <!--
+
+
+                删除
+
+    -->
+    <!--    int updateDelete(String roomId);-->
+    <delete id="updateDelete">
+        delete from room where room_id = #{roomId}
+    </delete>
+
+</mapper>

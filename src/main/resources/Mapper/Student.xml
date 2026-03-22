@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.StudentDao">
+    <resultMap id="tong" type="Student">
+        <id property="studentId" column="student_id"></id>
+        <association property="studentCourse" column="student_id"
+                     select="MyBatis.StudentCourseDao.queryStudentId">
+        </association>
+        <association property="user" column="student_id"
+                     select="MyBatis.UserDao.queryReferenceId">
+        </association>
+    </resultMap>
+<!--    List<Student> queryAll();-->
+<select id="queryAll" resultMap="tong">
+    select * from Student
+</select>
+
+<!--    Student queryId(int id);-->
+    <select id="queryId" resultMap="tong">
+        select * from student where student_id = #{id}
+    </select>
+
+    <!--    Student queryIdMoHu(int id);-->
+    <select id="queryIdMoHu" resultMap="tong">
+        select * from student where student_id like '%${id}%'
+    </select>
+
+<!--    Student queryName(String name);-->
+    <select id="queryName" resultMap="tong">
+        select * from Student where name = #{name}
+    </select>
+
+<!--    List<Student> queryGradeLevel(String zhi);-->
+    <resultMap id="queryGradeLevelMap" type="Student">
+        <id property="studentId" column="student_id"></id>
+        <association property="studentCourse" column="{studentId=student_id,  gradeLevel= grade_level"
+                     select="MyBatis.StudentCourseDao.queryStudentIdAnGradeLevel">
+        </association>
+    </resultMap>
+    <select id="queryGradeLevel" resultMap="queryGradeLevelMap">
+        select s.*,sc.grade_level from student s inner join score sc on
+            s.student_id = sc.student_id
+            where sc.grade_level = #{zhi}
+    </select>
+
+    <!--    Student queryNameMoHu(String name);-->
+    <select id="queryNameMoHu" resultMap="tong">
+        select * from Student where name like '%${name}%'
+    </select>
+
+
+    <!--    List<Student> queryNameAndCourseScheduleName(String name);-->
+    <resultMap id="queryNameAndCourseScheduleNameMap" type="Student">
+        <id property="studentId" column="student_id"></id>
+        <association property="studentCourse"    column="{studentId=student_id, scheduleId = schedule_id}"
+                     select="MyBatis.StudentCourseDao.queryStudentIdAndCourseScheduleName">
+        </association>
+    </resultMap>
+    <select id="queryNameAndCourseScheduleName" resultMap="queryNameAndCourseScheduleNameMap">
+        select s.*, sc.schedule_id from student s inner join student_course sc on
+            s.student_id = sc.student_id where sc.schedule_id in
+                        (select schedule_id from course_schedule where course_name like '%${name}%')
+    </select>
+
+
+
+    <!--
+
+
+    添加
+
+
+    -->
+
+
+<!--    int updateAdd(@Param("zhi") String[] zhi, Date chu,Date ru);-->
+    <insert id="updateAdd">
+        insert into student values (#{zhi[0]},#{zhi[1]},#{zhi[2]},
+                                    #{chu},#{zhi[4]},#{zhi[5]},
+                                    #{zhi[6]},#{zhi[7]},#{ru},
+                                    #{zhi[9]},#{zhi[10]})
+    </insert>
+
+
+<!--
+
+            修改
+
+-->
+<!--    int updateUpdate(@Param("zhi")String[] zhi, String studentId);-->
+    <update id="updateUpdate">
+        update student set
+                student_id = #{zhi[0]},name = #{zhi[1]},gender = #{zhi[2]},
+                birth_date = #{zhi[3]},phone = #{zhi[4]},email = #{zhi[5]},
+                class_id = #{zhi[6]},major_id = #{zhi[7]},enrollment_date = #{zhi[8]},
+                grade = #{zhi[9]},department_id = #{zhi[10]}
+                where student_id = #{studentId}
+    </update>
+
+<!--
+
+
+            删除
+
+-->
+<!--    int updateDelete(String studentId);-->
+    <delete id="updateDelete">
+        delete from student where student_id = #{studentId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.DepartmentDao">
+<!--    Department queryId(int id);-->
+    <select id="queryId" resultType="Department">
+        select * from Department where department_id = #{id}
+    </select>
+
+<!--    List<Department> queryAll();-->
+    <select id="queryAll" resultType="Department">
+        select * from Department
+    </select>
+
+<!--    Department queryIdMoHu(String zhi);-->
+    <select id="queryIdMoHu" resultType="Department">
+        select * from Department where department_id like '%${zhi}%'
+    </select>
+
+<!--    Department queryNameMoHu(String zhi);-->
+    <select id="queryNameMoHu" resultType="Department">
+        select * from Department where department_name like '%${zhi}%'
+    </select>
+
+<!--
+
+
+            添加
+
+-->
+<!--    int updateAdd(@Param("zhi") String[] zhi);-->
+     <insert id="updateAdd">
+         insert into department values (#{zhi[0]},#{zhi[1]})
+     </insert>
+    <!--
+
+
+                修改
+
+    -->
+<!--    int updateUpdate(@Param("zhi") String[] zhi, String departmentId);-->
+    <update id="updateUpdate">
+        update department set department_id = #{zhi[0]},department_name = #{zhi[1]}
+                            where department_id = #{departmentId}
+    </update>
+
+    <!--
+
+
+                删除
+
+    -->
+<!--    int updateDelete(String departmentId);-->
+    <delete id="updateDelete">
+        delete from department where department_id = #{departmentId}
+    </delete>
+
+</mapper>

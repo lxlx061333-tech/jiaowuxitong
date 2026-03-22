@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.CourseScheduleDao">
+<!--    List<CourseSchedule> queryAll();-->
+    <resultMap id="queryAllMap" type="CourseSchedule">
+        <id property="scheduleId" column="schedule_id"></id>
+        <result property="courseId" column="course_id"></result>
+        <result property="teacherId" column="teacher_id"></result>
+        <result property="departmentId" column="department_id"></result>
+        <association
+            property="teacher" column="teacher_id"
+            select="MyBatis.TeacherDao.queryTeacherId">
+        </association>
+        <association
+                property="department" column="department_id"
+                select="MyBatis.DepartmentDao.queryId">
+        </association>
+        <association
+                property="courseSelection" column="schedule_id"
+                select="MyBatis.CourseSelectionDao.queryScheduleId"
+        >
+        </association>
+    </resultMap>
+    <select id="queryAll" resultMap="queryAllMap">
+        select * from course_schedule
+    </select>
+
+<!--    CourseSchedule queryId(String CourseId);-->
+    <select id="queryId" resultMap="queryAllMap">
+        select * from course_schedule where course_id = #{CourseId}
+    </select>
+
+<!--    List<CourseSchedule> queryTeacherId(String teacherId);-->
+    <select id="queryTeacherId" resultMap="queryAllMap">
+        select * from course_schedule where teacher_id = #{teacherId}
+    </select>
+
+
+    <!--    List<CourseSchedule> queryId(String CourseId);-->
+    <select id="queryIdMoHu" resultMap="queryAllMap">
+        select * from course_schedule where course_id like '%${id}%'
+    </select>
+
+<!--    List<CourseSchedule> queryName(String name);-->
+    <select id="queryNameMoHu" resultMap="queryAllMap">
+        select * from course_schedule where course_name like '%${name}%'
+    </select>
+
+    <!--    CourseSchedule queryName(String name);-->
+    <select id="queryName" resultMap="queryAllMap">
+        select * from course_schedule where course_name = #{name}
+    </select>
+
+<!--    List<CourseSchedule> queryNameAndIdAndNotSelectionMoHu(String zhi);-->
+    <select id="queryNameAndIdAndNotSelectionMoHu" resultMap="queryAllMap">
+        select * from course_schedule where course_name like '%${name}%' and
+                schedule_id not in(
+                select schedule_id from course_selection
+            )
+    </select>
+
+<!--    List<CourseSchedule> queryStudentId(int studentId);-->
+    <select id="queryStudentId" resultMap="queryAllMap">
+        select * from course_schedule where
+                schedule_id in(
+                select schedule_id from student_course where student_id = #{studentId}
+            )
+    </select>
+
+<!--    List<CourseSchedule> queryStudentIdAndIdMoHu(int studentId,String zhi);-->
+    <select id="queryStudentIdAndIdMoHu" resultMap="queryAllMap">
+        select * from course_schedule where  course_id like '%${zhi}%' and
+                schedule_id in(
+                select schedule_id from student_course where student_id = #{studentId}
+            )
+    </select>
+    <!--    List<CourseSchedule> queryStudentAndNameMoHu(int studentId,String zhi);-->
+    <select id="queryStudentAndNameMoHu" resultMap="queryAllMap">
+        select * from course_schedule where course_name like '%${zhi}%' and
+                schedule_id in(
+                select schedule_id from student_course where student_id = #{studentId}
+            )
+    </select>
+
+    <!--    List<CourseSchedule> queryInSelectionAll();-->
+    <select id="queryInSelectionAll" resultMap="queryAllMap">
+        select * from course_schedule where course_name like '%${name}%' and
+                schedule_id in(
+                select schedule_id from course_selection
+            )
+    </select>
+
+
+
+    <!--    CourseSchedule queryScheduleId(int id);-->
+    <resultMap id="queryScheduleIdMap" type="CourseSchedule">
+        <id property="scheduleId" column="schedule_id"></id>
+        <result property="courseId" column="course_id"></result>
+        <result property="teacherId" column="teacher_id"></result>
+        <result property="departmentId" column="department_id"></result>
+    </resultMap>
+    <!--    CourseSchedule queryScheduleId(int id);-->
+    <select id="queryScheduleId" resultMap="queryAllMap">
+        select * from course_schedule where schedule_id = #{id}
+    </select>
+
+<!--    List<CourseSchedule> queryIdAndCourseSelectionStatusMoHu(String status);-->
+    <select id="queryIdAndCourseSelectionStatusMoHu" resultMap="queryAllMap">
+        select * from course_schedule where schedule_id in (
+            select schedule_id from course_selection where status = #{status}
+            )
+    </select>
+
+<!--    List<CourseSchedule> queryNotSelectionAll();-->
+    <select id="queryNotSelectionAll" resultMap="queryAllMap">
+        select * from course_schedule where schedule_id not in(
+            select schedule_id from course_selection
+        )
+    </select>
+
+
+
+
+    <!--    添加操作-->
+
+
+<!--    int updateAdd(@Param("zhi") String[] zhi);-->
+    <insert id="updateAdd">
+        INSERT INTO course_schedule (course_id,course_name,teacher_id,
+                                     department_id,classroom,week_day,
+                                     time_slot,semester)
+                            values(#{zhi[0]},#{zhi[1]},#{zhi[2]},
+                                   #{zhi[3]},#{zhi[4]},#{zhi[5]},
+                                   #{zhi[6]},#{zhi[7]})
+    </insert>
+
+
+<!--
+
+        修改操作
+
+-->
+<!--    int updateUpdate(String[] zhi, int scheduleId);-->
+    <update id="updateUpdate">
+        update course_schedule set course_id = #{zhi[0]},course_name = #{zhi[1]},teacher_id = #{zhi[2]},
+                                       department_id =  #{zhi[3]},classroom = #{zhi[4]},week_day = #{zhi[5]},
+                                       time_slot = #{zhi[6]},semester = #{zhi[7]}
+                                         where schedule_id = #{scheduleId}
+    </update>
+
+
+<!--
+
+
+        删除操作
+
+-->
+<!--    int updateDelete(int scheduleId);-->
+    <delete id="updateDelete">
+        delete from course_schedule where schedule_id = #{scheduleId};
+    </delete>
+
+</mapper>

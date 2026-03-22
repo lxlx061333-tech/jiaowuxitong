@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.AdminDao">
+
+<!--    Admin queryAdminId(String adminId);-->
+    <select id="queryAdminId" resultType="Admin">
+        select * from admin where id = #{adminId}
+    </select>
+
+<!--
+
+
+            修改
+
+ -->
+<!--    int updateUpdate(String name, String adminId);-->
+    <update id="updateUpdate">
+        update admin set name = #{name} where id = #{adminId}
+    </update>
+</mapper>

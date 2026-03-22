@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="MyBatis.MajorDao">
+    <resultMap id="tong" type="Major">
+        <id property="majorId" column="major_id"></id>
+        <result property="majorName" column="major_name"></result>
+        <result property="departmentId" column="department_id"></result>
+        <association property="department" column="department_id"
+                     select="MyBatis.DepartmentDao.queryId">
+        </association>
+    </resultMap>
+<!--    List<Major> queryAll();-->
+    <select id="queryAll" resultMap="tong">
+        select * from major
+    </select>
+
+<!--    List<Major> queryIdMoHu(String id);-->
+    <select id="queryIdMoHu" resultMap="tong">
+        select * from major where major_id like '%${id}%'
+    </select>
+
+<!--    List<Major> queryNameMoHu(String name);-->
+    <select id="queryNameMoHu" resultMap="tong">
+        select * from major where major_name like '%${name}%'
+    </select>
+
+<!--    Major queryMajorId(String majorId);-->
+    <select id="queryMajorId" resultMap="tong">
+        select * from major where major_id = #{majorId}
+    </select>
+
+<!--
+
+
+            添加
+
+-->
+<!--    int updateAdd(@Param("zhi") String[] zhi);-->
+    <insert id="updateAdd">
+        insert into major(major_id,major_name,department_id) values
+                         (#{zhi[0]},#{zhi[1]},#{zhi[2]})
+    </insert>
+
+
+<!--
+
+
+               修改
+
+
+-->
+<!--    int updateUpdate(@Param("zhi") String[] zhi, String majorId);-->
+    <update id="updateUpdate">
+        update major set major_id = #{zhi[0]},major_name = #{zhi[1]},department_id = #{zhi[2]}
+                                where major_id = #{majorId}
+    </update>
+
+<!--
+
+
+                删除
+
+-->
+<!--    int updateDelete(String majorId);-->
+    <delete id="updateDelete">
+        delete from major where major_id = #{majorId}
+    </delete>
+
+</mapper>
